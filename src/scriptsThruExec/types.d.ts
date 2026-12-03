@@ -5,6 +5,7 @@ export type ExecComponentFormData = {
     userInput: string;
     userInputSecond?: string;
     userInputThird?: string;
+    userInputFourth?: string;
     includePdfPageCount?: boolean;
 };
 
@@ -14,30 +15,37 @@ export type ExecComponentProps = {
     execType?: number;
     secondTextBoxPlaceHolder?: string;
     thirdTextBoxPlaceHolder?: string;
+    fourthTextBoxPlaceHolder?: string;
     secondTextBoxDefaultValue?: string;
     thirdTextBoxDefaultValue?: string;
+    fourthTextBoxDefaultValue?: string;
     thirdInputType?: "text" | "dateRange";
     reactComponent?: JSX.Element;
     css?: SxProps<Theme>;
     css2?: SxProps<Theme>;
     css3?: SxProps<Theme>;
+    css4?: SxProps<Theme>;
     userInputOneInfo?: string;
     userInputTwoInfoNonMandatory?: string;
     userInputThreeInfoNonMandatory?: string;
+    userInputFourInfoNonMandatory?: string;
     secondComponentRequired?: boolean
     textBoxOneValue?: string;
     textBoxTwoValue?: string;
     textBoxThreeValue?: string;
+    textBoxFourValue?: string;
     thirdButton?: JSX.Element;
     multiline1stTf?: boolean;
     multiline2ndTf?: boolean;
     multiline3rdTf?: boolean;
+    multiline4thTf?: boolean;
     secondAndThirdInSameRow?: boolean;
     fullWidth?: boolean;
     rows1stTf?: number;
     rows2ndTf?: number;
     onInputChange?: (inputValue: string) => void; // Add the callback function prop
     onInputChangeSecond?: (inputValue: string) => void; // Add the callback function prop for the second text field
+    onInputChangeFourth?: (inputValue: string) => void; // Add the callback function prop for the fourth text field
     onCompleted?: (response: any) => void;
     validationPattern?: RegExp;
     validationMessage?: string;

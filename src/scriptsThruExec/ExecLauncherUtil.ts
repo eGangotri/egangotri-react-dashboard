@@ -198,9 +198,11 @@ export const invokeFuncBasedOnExecType = async (execType: ExecType,
   const dataUserInput = replaceQuotes(data.userInput?.trim() || "")?.trim();
   const dataUserInput2Mandatory = replaceQuotes(data.userInputSecond?.trim() || "")?.trim();
   const dataUserInput3NonMandatory = replaceQuotes(data.userInputThird?.trim() || "")?.trim();
+  const dataUserInput4NonMandatory = replaceQuotes(data.userInputFourth?.trim() || "")?.trim();
   console.log(`data.userInput ${dataUserInput} 
   dataUserInput2 ${dataUserInput2Mandatory}
   dataUserInput3 ${dataUserInput3NonMandatory}
+  dataUserInput4 ${dataUserInput4NonMandatory}
   `);
 
   if (execType >= 1000 && execType < 2000) {
@@ -347,17 +349,17 @@ export const invokeFuncBasedOnExecType = async (execType: ExecType,
 
       case ExecType.DWNLD_PDFS_ONLY_FROM_GOOGLE_DRIVE:
         _resp = await launchPdfGoogleDriveDownload(dataUserInput, 
-          dataUserInput2Mandatory, dataUserInput3NonMandatory);
+          dataUserInput2Mandatory, dataUserInput3NonMandatory, dataUserInput4NonMandatory);
         break;
 
       case ExecType.DWNLD_ZIPS_ONLY_FROM_GOOGLE_DRIVE:
         _resp = await launchGoogleDriveZipDownload(dataUserInput, 
-          dataUserInput2Mandatory, dataUserInput3NonMandatory);
+          dataUserInput2Mandatory, dataUserInput3NonMandatory, dataUserInput4NonMandatory);
         break;
 
       case ExecType.DWNLD_ALL_FROM_GOOGLE_DRIVE:
         _resp = await launchAllFromGoogleDriveDownload(dataUserInput, 
-          dataUserInput2Mandatory, dataUserInput3NonMandatory);
+          dataUserInput2Mandatory, dataUserInput3NonMandatory, dataUserInput4NonMandatory);
         break;
 
       case ExecType.VERIFY_G_DRIVE_PDF_DOWNLOAD:

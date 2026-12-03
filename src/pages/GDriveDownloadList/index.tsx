@@ -16,7 +16,7 @@ import { makePostCallWithErrorHandling } from "service/BackendFetchService";
 import { FaTrash, FaBrain } from "react-icons/fa";
 import ExecComponent from "scriptsThruExec/ExecComponent";
 import { ExecType } from "scriptsThruExec/ExecLauncherUtil";
-import { GDRIVE_DEFAULT_IGNORE_FOLDER, redownloadFromGDrive, verifyGDriveDwnldSuccessFolders } from "service/launchYarn";
+import { GDRIVE_DEFAULT_IGNORE_FOLDER, GDRIVE_DEFAULT_INCLUDE_FOLDER_SUFFIX, redownloadFromGDrive, verifyGDriveDwnldSuccessFolders } from "service/launchYarn";
 import { buildDeterministicColorMap, colorForKey } from "utils/color";
 import ExecResponsePanel from "scriptsThruExec/ExecResponsePanel";
 import Spinner from "widgets/Spinner";
@@ -669,6 +669,9 @@ const GDriveDownloadListing: React.FC = () => {
                     thirdTextBoxPlaceHolder="Folder to Ignore"
                     userInputThreeInfoNonMandatory="any folder name specified will be filtered. proc is default"
                     thirdTextBoxDefaultValue={GDRIVE_DEFAULT_IGNORE_FOLDER}
+                    fourthTextBoxPlaceHolder="Folder must have this suffix"
+                    fourthTextBoxDefaultValue={GDRIVE_DEFAULT_INCLUDE_FOLDER_SUFFIX}
+                    userInputFourInfoNonMandatory="only folders whose name ends with this suffix will be processed (optional).checked is default"
                     onCompleted={() => {
                         loadDownloads()
                     }}
@@ -678,6 +681,7 @@ const GDriveDownloadListing: React.FC = () => {
                     css={{ backgroundColor: "lightgreen", width: "90vw" }}
                     css2={{ backgroundColor: "lightgreen", width: "45vw" }}
                     css3={{ backgroundColor: "lightgreen", width: "20vw" }}
+                    css4={{ backgroundColor: "lightgreen", width: "20vw" }}
                     reactComponent={<>
                         <RadioGroup aria-label="gDriveFileType" name="gDriveFileType" value={gDriveFileType} onChange={chooseGDriveFileType} row>
                             <FormControlLabel value={ExecType.DWNLD_PDFS_ONLY_FROM_GOOGLE_DRIVE} control={<Radio />} label="PDF-Only" />

@@ -6,6 +6,7 @@ import { ALL_TYPE, PDF_TYPE, ZIP_TYPE } from 'mirror/CommonConstants';
 import { makePostCall } from './ApiInterceptor';
 
 export const GDRIVE_DEFAULT_IGNORE_FOLDER = "proc";
+export const GDRIVE_DEFAULT_INCLUDE_FOLDER_SUFFIX = "checked";
 
 export async function launchVanitizeModule(
     profile: string, suffix: string = ""): Promise<ExecResponseDetails> {
@@ -17,11 +18,13 @@ export async function launchVanitizeModule(
 }
 
 export async function launchPdfGoogleDriveDownload(googleDriveLink: string,
-    profile: string, ignoreFolder = GDRIVE_DEFAULT_IGNORE_FOLDER): Promise<ExecResponseDetails> {
+    profile: string, ignoreFolder = GDRIVE_DEFAULT_IGNORE_FOLDER,
+    folderInfix = ""): Promise<ExecResponseDetails> {
     const result = await makePostCallWithErrorHandling({
         "googleDriveLink": googleDriveLink,
         "profile": profile,
         ignoreFolder,
+        ...(folderInfix ? { folderInfix } : {}),
         fileType: PDF_TYPE
     }, `gDrive/downloadFromGoogleDrive`)
     return result;
@@ -29,21 +32,25 @@ export async function launchPdfGoogleDriveDownload(googleDriveLink: string,
 
 
 export async function launchAllFromGoogleDriveDownload(googleDriveLink: string,
-    profile: string, ignoreFolder = GDRIVE_DEFAULT_IGNORE_FOLDER): Promise<ExecResponseDetails> {
+    profile: string, ignoreFolder = GDRIVE_DEFAULT_IGNORE_FOLDER,
+    folderInfix = ""): Promise<ExecResponseDetails> {
     const result = await makePostCallWithErrorHandling({
         "googleDriveLink": googleDriveLink,
         "profile": profile,
         ignoreFolder,
+        ...(folderInfix ? { folderInfix } : {}),
         fileType: ALL_TYPE
     }, `gDrive/downloadFromGoogleDrive`)
     return result;
 }
 export async function launchGoogleDriveZipDownload(googleDriveLink: string,
-    profile: string, ignoreFolder = GDRIVE_DEFAULT_IGNORE_FOLDER): Promise<ExecResponseDetails> {
+    profile: string, ignoreFolder = GDRIVE_DEFAULT_IGNORE_FOLDER,
+    folderInfix = ""): Promise<ExecResponseDetails> {
     const jsonData = await makePostCallWithErrorHandling({
         "googleDriveLink": googleDriveLink,
         "profile": profile,
         ignoreFolder,
+        ...(folderInfix ? { folderInfix } : {}),
         fileType: ZIP_TYPE
     }, `gDrive/downloadFromGoogleDrive`)
 

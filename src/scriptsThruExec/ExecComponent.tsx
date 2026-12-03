@@ -23,29 +23,36 @@ const ExecComponent: React.FC<ExecComponentProps> = ({
   execType = ExecType.LoginToArchive,
   secondTextBoxPlaceHolder = "",
   thirdTextBoxPlaceHolder = "",
+  fourthTextBoxPlaceHolder = "",
   secondTextBoxDefaultValue = "",
   thirdTextBoxDefaultValue = "",
+  fourthTextBoxDefaultValue = "",
   thirdInputType = "text",
   reactComponent = <></>,
   thirdButton = <></>,
   css = {},
   css2 = {},
   css3 = {},
+  css4 = {},
   userInputOneInfo = "",
   userInputTwoInfoNonMandatory: userInputTwoInfo = "",
   userInputThreeInfoNonMandatory: userInputThreeInfo = "",
+  userInputFourInfoNonMandatory: userInputFourInfo = "",
   secondComponentRequired = true,
   textBoxOneValue = "",
   textBoxTwoValue = "",
   textBoxThreeValue = "",
+  textBoxFourValue = "",
   multiline1stTf = false,
   multiline2ndTf = false,
   multiline3rdTf = false,
+  multiline4thTf = false,
   secondAndThirdInSameRow = false,
   rows1stTf = 1,
   rows2ndTf = 1,
   onInputChange,
   onInputChangeSecond,
+  onInputChangeFourth,
   onCompleted,
   validationPattern,
   validationMessage,
@@ -71,7 +78,8 @@ const ExecComponent: React.FC<ExecComponentProps> = ({
     defaultValues: {
       userInput: textBoxOneValue,
       userInputSecond: textBoxTwoValue || secondTextBoxDefaultValue,
-      userInputThird: textBoxThreeValue || thirdTextBoxDefaultValue
+      userInputThird: textBoxThreeValue || thirdTextBoxDefaultValue,
+      userInputFourth: textBoxFourValue || fourthTextBoxDefaultValue
     }
   });
   const [openDialog, setOpenDialog] = React.useState<boolean>(false);
@@ -150,6 +158,10 @@ const ExecComponent: React.FC<ExecComponentProps> = ({
     if (textBoxThreeValue) setValue('userInputThird', textBoxThreeValue);
   }, [textBoxThreeValue, setValue]);
 
+  useEffect(() => {
+    if (textBoxFourValue) setValue('userInputFourth', textBoxFourValue);
+  }, [textBoxFourValue, setValue]);
+
   const onSubmit = async (data: ExecComponentFormData) => {
     setOpenDialog(true);
     setFormData(data)
@@ -164,6 +176,12 @@ const ExecComponent: React.FC<ExecComponentProps> = ({
   const handleInputChangeSecond = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (onInputChangeSecond) {
       onInputChangeSecond(event.target.value);
+    }
+  };
+
+  const handleInputChangeFourth = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (onInputChangeFourth) {
+      onInputChangeFourth(event.target.value);
     }
   };
 
@@ -281,6 +299,22 @@ const ExecComponent: React.FC<ExecComponentProps> = ({
                   helperText={errors.userInputThird?.message} />
               }
               {userInputThreeInfo && <InfoIconWithTooltip input={userInputThreeInfo} />}
+            </Box>
+            : null
+          }
+
+          {fourthTextBoxPlaceHolder?.length > 0 ?
+            <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
+              <TextField variant="outlined"
+                placeholder={fourthTextBoxPlaceHolder}
+                {...register('userInputFourth', {
+                  onChange: handleInputChangeFourth
+                })}
+                error={Boolean(errors.userInputFourth)}
+                sx={{ marginTop: secondAndThirdInSameRow ? 0 : "30px", width: "250px", ...css4 }}
+                multiline={multiline4thTf}
+                helperText={errors.userInputFourth?.message} />
+              {userInputFourInfo && <InfoIconWithTooltip input={userInputFourInfo} />}
             </Box>
             : null
           }
