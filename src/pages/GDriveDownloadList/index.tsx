@@ -60,6 +60,8 @@ interface IGDriveDownload {
     fileDumpFolder: string
     gDriveRootFolder?: string
     downloadType: string
+    ignoreFolder?: string
+    folderInfix?: string
     files: ICompositeDocument[]
     quickStatus: QuickStatus | QuickStatus[]
     disposed?: boolean
@@ -611,6 +613,26 @@ const GDriveDownloadListing: React.FC = () => {
             width: 50,
             filterable: true,
             renderCell: (params) => params?.value?.toString()?.toUpperCase(),
+        },
+        {
+            field: "ignoreInclude",
+            headerName: "Ignore/Include",
+            width: 140,
+            filterable: true,
+            sortable: false,
+            valueGetter: (value, row) => `${row?.ignoreFolder || ""}/${row?.folderInfix || ""}`,
+            renderCell: (params) => {
+                const ignore = params.row.ignoreFolder || "";
+                const include = params.row.folderInfix || "";
+                if (!ignore && !include) return "-";
+                return (
+                    <span className="whitespace-nowrap">
+                        <span className="text-red-600 font-semibold">{ignore || "-"}</span>
+                        <span className="mx-1 text-gray-500">/</span>
+                        <span className="text-green-600 font-semibold">{include || "-"}</span>
+                    </span>
+                );
+            },
         },
     ]
 
